@@ -9,14 +9,6 @@
 # Netlify serves about.html at /about and rewrites internal links to that
 # clean form; canonical URLs and the sitemap use the same clean addresses.
 
-# Domain-verification files (e.g. OpenAI business profile) must answer directly
-# on the bare domain too: verifiers do not follow the redirect to www.
-[[redirects]]
-  from = "https://mahalosecurity.com/openai-business-profile-*"
-  to = "/openai-business-profile-:splat"
-  status = 200
-  force = true
-
 # Forms post to our own domain and Netlify forwards them to HubSpot's Forms API,
 # so Safari tracker blocking and content blockers cannot stop a submission.
 [[redirects]]
