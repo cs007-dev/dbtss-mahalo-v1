@@ -37,6 +37,11 @@ TAGLINE = "Some choose a lifestyle. Others protect it."
 HERO_IMAGE = "assets/images/mahalo-estate-sunset-v2.webp"
 SHARE_IMAGE = "assets/images/mahalo-estate-sunset-share.jpg"  # 1200x630 JPG for link previews
 
+# Site-ownership verification tags, added to the home page <head> only
+HOME_VERIFICATION_META = [
+    ("business-profile-verification", "MjV-DtCbjNTdAMJKDZf_ubRcpD67eNOxkpPjtX-QwaE"),  # OpenAI business profile
+]
+
 
 # Photography: Unsplash photos (free for commercial use under the Unsplash
 # License), downloaded once and served from Site/assets/images. Each entry is
@@ -381,6 +386,9 @@ def head(fname, title, description, schemas=(), image=None, noindex=False, prelo
         f'\n<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>' for s in schemas
     )
     pre = f'\n<link rel="preload" as="image" href="{preload}">' if preload else ""
+    verification = "".join(
+        f'\n<meta name="{name}" content="{value}">' for name, value in HOME_VERIFICATION_META
+    ) if fname == "index.html" else ""
     canonical = "" if noindex else f'\n<link rel="canonical" href="{page_url(fname)}">'
     return f"""<!doctype html>
 <html lang="en">
@@ -390,7 +398,7 @@ def head(fname, title, description, schemas=(), image=None, noindex=False, prelo
 <title>{esc(full_title)}</title>
 <meta name="description" content="{esc(description)}">
 <meta name="robots" content="{robots}">{canonical}
-<meta name="theme-color" content="#121816">
+<meta name="theme-color" content="#121816">{verification}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MAHALO Private Lifestyle Protection">
 <meta property="og:title" content="{esc(full_title)}">
