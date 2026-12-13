@@ -61,6 +61,18 @@ PHOTOS = {
     "coast": ("1505852679233-d9fd70aff56d", "pacific-coast-cliffs"),
     "aerial": ("1506929562872-bb421503ef21", "boats-turquoise-water-aerial"),
 }
+# Alt text for photos used as section backgrounds (the closing call-to-action
+# band). Describe what is actually in the photo.
+PHOTO_ALT = {
+    "aerial": "Aerial view of small boats moored in clear turquoise water beside a white-sand beach",
+    "wing": "The wing of a private jet above sunlit clouds",
+    "tropical_resort": "A tropical resort pool framed by palms, thatched villas and limestone mountains",
+    "villa_dusk": "A modern private residence lit at dusk beneath a towering eucalyptus tree",
+    "jet": "A private jet on the runway at sunset",
+    "resort_pool": "Poolside loungers on the deck of a luxury resort at dusk",
+    "yacht": "A superyacht at anchor in clear blue water off a wooded coast",
+    "celebration": "A ballroom set for a private gala, with crystal chandeliers and round tables",
+}
 IMG = {key: key for key in PHOTOS}  # services and pages refer to photos by key
 PHOTO_DIR = os.path.join(OUT, "assets", "images")
 _photos_used = set()
@@ -113,7 +125,7 @@ SERVICES = [
         "short": "Private estate, residential and family protection.",
         "title": "Private Estate & Luxury Residential Protection",
         "description": "Discreet estate security, luxury residential protection and family protection from MAHALO, designed around your home, your household and the way you live.",
-        "tile": IMG["villa_dusk"], "tile_alt": "A private residence glowing at dusk beneath a great oak",
+        "tile": IMG["villa_dusk"], "tile_alt": "A modern private residence lit at dusk beneath a towering eucalyptus tree",
         "hero": IMG["villa_pool"], "hero_alt": "A luxury residence with a pool, framed by palms",
         "lede": "Private estate, residential and family protection, so home remains the one place where you never have to think about security.",
         "h2": "Your sanctuary, <em>quietly kept.</em>",
@@ -173,7 +185,7 @@ SERVICES = [
         "short": "Luxury hotels, resorts, private clubs and residential communities.",
         "title": "Luxury Hotel, Resort & Private Club Protection",
         "description": "Hospitality-minded protection for luxury hotels, resorts, private clubs and residential communities, safeguarding distinguished guests, members and residents.",
-        "tile": IMG["resort_pool"], "tile_alt": "A luxury resort pool surrounded by palms",
+        "tile": IMG["resort_pool"], "tile_alt": "Poolside loungers on the deck of a luxury resort at dusk",
         "hero": IMG["resort_twilight"], "hero_alt": "A luxury resort and pool lit at twilight",
         "lede": "Luxury hotels, resorts, private clubs and residential communities, protected with the same grace your guests expect from everything else.",
         "h2": "Protection that speaks <em>the language of service.</em>",
@@ -233,7 +245,7 @@ SERVICES = [
         "short": "Private events, VIP protection and exclusive gatherings.",
         "title": "Private Event Security & VIP Protection",
         "description": "Discreet private event security and VIP protection for celebrations, galas, private dinners and exclusive gatherings, so hosts and guests simply enjoy.",
-        "tile": IMG["celebration"], "tile_alt": "A candlelit table set for a private celebration",
+        "tile": IMG["celebration"], "tile_alt": "A ballroom set for a private gala, with crystal chandeliers and round tables",
         "hero": IMG["dinner"], "hero_alt": "A private dinner table set for guests",
         "lede": "Private events, VIP protection and exclusive gatherings, so the only thing your guests remember is the evening itself.",
         "h2": "Gatherings that stay <em>beautifully private.</em>",
@@ -506,7 +518,7 @@ def page(fname, title, description, active, body, hero=True, **head_kw):
 
 def cta_band(photo_key="aerial", heading="A private conversation <em>begins here.</em>"):
     return f"""<section class="cta-band" aria-labelledby="cta-title">
-  <img {hero_photo(photo_key)} alt="" loading="lazy" decoding="async">
+  <img {hero_photo(photo_key)} alt="{esc(PHOTO_ALT[photo_key])}" loading="lazy" decoding="async">
   <div class="wrap">
     <span class="eyebrow">Private inquiries</span>
     <h2 id="cta-title">{heading}</h2>
